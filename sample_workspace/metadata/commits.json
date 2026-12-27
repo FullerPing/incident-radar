@@ -1,0 +1,56 @@
+[
+  {
+    "sha": "c91f4a2",
+    "pr_number": 1842,
+    "service": "checkout-api",
+    "author": "m.kovacs",
+    "deployed_at": "2026-12-26T14:12:04Z",
+    "release": "rel-2026.12.26.4",
+    "title": "feat(checkout): retry idempotent payment intents on gateway 502",
+    "files_changed": [
+      "checkout/payment_retry.py",
+      "tests/test_payment_retry.py"
+    ],
+    "diff_summary": "+52 -9 lines. Added confirm_payment_with_retry() with up to 3 gateway attempts, and a happy-path unit test."
+  },
+  {
+    "sha": "b73e190",
+    "pr_number": 1839,
+    "service": "checkout-api",
+    "author": "a.patel",
+    "deployed_at": "2026-12-26T11:45:22Z",
+    "release": "rel-2026.12.26.3",
+    "title": "chore(metrics): emit structured json histograms for cart totals",
+    "files_changed": [
+      "checkout/metrics_exporter.py"
+    ],
+    "diff_summary": "+18 -6 lines. Added cart value histogram buckets; no DB pool interaction."
+  },
+  {
+    "sha": "9e40d11",
+    "pr_number": 1835,
+    "service": "billing-ledger",
+    "author": "j.lind",
+    "deployed_at": "2026-12-26T09:10:00Z",
+    "release": "rel-2026.12.26.2",
+    "title": "fix(ledger): round VAT line items using half-even decimal mode",
+    "files_changed": [
+      "ledger/tax.py",
+      "tests/test_tax.py"
+    ],
+    "diff_summary": "+24 -12 lines. Pure decimal arithmetic fix in downstream billing-ledger."
+  },
+  {
+    "sha": "6a88c04",
+    "pr_number": 1829,
+    "service": "checkout-api",
+    "author": "s.tanaka",
+    "deployed_at": "2026-12-25T20:30:11Z",
+    "release": "rel-2026.12.25.9",
+    "title": "docs(runbook): document checkout db pool alert thresholds",
+    "files_changed": [
+      "docs/runbooks/checkout-db.md"
+    ],
+    "diff_summary": "+31 -0 lines. Documentation only."
+  }
+]

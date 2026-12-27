@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.sqlite3
+*.db
+demo_report.html
+artifacts/
+build/
+dist/
+*.egg-info/
+MORNING_SUBMIT_CHECKLIST.md
+DEVTO_ARTICLE_DRAFT.md
+screenshots/

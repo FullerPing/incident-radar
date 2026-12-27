@@ -1,0 +1,62 @@
+{
+  "service": "checkout-api",
+  "incident_id": "INC-4091",
+  "window_start": "2026-12-26T14:00:00Z",
+  "window_end": "2026-12-26T14:35:00Z",
+  "metrics": {
+    "db_pool_exhaustion_rate": {
+      "unit": "percent",
+      "description": "Percentage of DB pool acquire() calls timing out at 2500ms",
+      "baseline": 0.0,
+      "peak": 64.5,
+      "current": 61.2,
+      "anomaly_started_at": "2026-12-26T14:18:00Z",
+      "series": [
+        {"ts": "14:00", "value": 0.0},
+        {"ts": "14:05", "value": 0.0},
+        {"ts": "14:10", "value": 0.0},
+        {"ts": "14:15", "value": 1.8},
+        {"ts": "14:20", "value": 24.4},
+        {"ts": "14:25", "value": 52.1},
+        {"ts": "14:30", "value": 64.5},
+        {"ts": "14:35", "value": 61.2}
+      ]
+    },
+    "http_5xx_rate": {
+      "unit": "percent",
+      "description": "HTTP 500/503 error rate on POST /v2/checkout/confirm",
+      "baseline": 0.12,
+      "peak": 19.4,
+      "current": 18.7,
+      "anomaly_started_at": "2026-12-26T14:18:00Z",
+      "series": [
+        {"ts": "14:00", "value": 0.11},
+        {"ts": "14:05", "value": 0.12},
+        {"ts": "14:10", "value": 0.10},
+        {"ts": "14:15", "value": 0.45},
+        {"ts": "14:20", "value": 8.9},
+        {"ts": "14:25", "value": 16.3},
+        {"ts": "14:30", "value": 19.4},
+        {"ts": "14:35", "value": 18.7}
+      ]
+    },
+    "checkout_p99_latency_ms": {
+      "unit": "milliseconds",
+      "description": "p99 response latency for checkout-api confirm endpoint",
+      "baseline": 142.0,
+      "peak": 2710.0,
+      "current": 2640.0,
+      "anomaly_started_at": "2026-12-26T14:18:00Z",
+      "series": [
+        {"ts": "14:00", "value": 138.0},
+        {"ts": "14:05", "value": 142.0},
+        {"ts": "14:10", "value": 145.0},
+        {"ts": "14:15", "value": 310.0},
+        {"ts": "14:20", "value": 1890.0},
+        {"ts": "14:25", "value": 2580.0},
+        {"ts": "14:30", "value": 2710.0},
+        {"ts": "14:35", "value": 2640.0}
+      ]
+    }
+  }
+}

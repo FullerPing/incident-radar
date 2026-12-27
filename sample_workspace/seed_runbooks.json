@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rb-pool-leak-01",
+    "service": "checkout-api",
+    "fingerprint": "PoolExhaustedError connection pool exhausted checkout-api",
+    "title": "Checkout DB pool exhaustion from unclosed connection on exception/early-return",
+    "content": "When checkout-api logs PoolExhaustedError (active=20/20, idle=0) preceded by GatewayTimeoutError bursts, inspect recent commits touching pool.acquire(). Holding a DB connection across external HTTP calls or omitting try/finally release exhausts the 20-connection pool within 5-8 minutes. Safe mitigation: roll back deploy or move pool.release() into a finally block / context manager and avoid holding DB connections during upstream gateway retries."
+  },
+  {
+    "id": "rb-pool-saturation-02",
+    "service": "checkout-api",
+    "fingerprint": "db_pool_exhaustion_rate p99 latency spike 2500ms",
+    "title": "p99 latency plateau near 2500ms indicates acquire_timeout_ms wait queueing",
+    "content": "checkout-api CheckoutDBPool acquire_timeout_ms is 2500ms. A p99 latency ceiling around 2550-2750ms paired with HTTP 503 confirms requests are queueing for exhausted DB connections rather than slow SQL execution."
+  },
+  {
+    "id": "rb-redis-evict-03",
+    "service": "cart-service",
+    "fingerprint": "RedisMemoryError OOM command not allowed",
+    "title": "Cart cache OOM eviction storm",
+    "content": "Check maxmemory-policy on cart-redis-cluster and verify TTL on guest cart keys."
+  },
+  {
+    "id": "rb-tls-expiry-04",
+    "service": "billing-ledger",
+    "fingerprint": "SSLCertVerificationError certificate has expired",
+    "title": "Internal mTLS leaf certificate rotation failure",
+    "content": "Trigger cert-manager reissue in namespace payments-prod and bounce envoy sidecars."
+  }
+]

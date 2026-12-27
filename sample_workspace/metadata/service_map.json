@@ -1,0 +1,9 @@
+{
+  "checkout-api": {
+    "tier": "tier-0",
+    "owner_team": "payments-core",
+    "upstream_callers": ["web-storefront", "mobile-ios-bff", "subscription-renewer"],
+    "downstream_dependencies": ["postgres-payments-primary", "stripe-gateway-adapter", "billing-ledger", "order-fulfillment"],
+    "rollback_playbook": "Revert to the previous checkout-api release via ArgoCD. An instant rollback is only safe if the release has no DB schema migrations."
+  }
+}
