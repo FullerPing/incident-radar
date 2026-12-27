@@ -65,6 +65,10 @@ Real calls to `gemini-3.5-flash-lite` on the sample incident. Medians of five ru
 
 ---
 
+## Demo
+
+![A real run of both versions, then their traces in Sentry](docs/demo.gif)
+
 ## 1-Command Quickstart
 
 ### Windows (PowerShell)
